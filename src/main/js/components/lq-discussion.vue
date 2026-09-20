@@ -91,7 +91,13 @@ export default {
 
     filteredDiscussion () {
       return this.discussion?.filter(
-        comment => !this.discussionFilter || this.getRefTopicId(comment) === this.discussionFilter.id
+        comment => {
+          if (this.discussionFilter) {
+            return this.discussionFilter.id === this.getRefTopicId(comment)
+          } else {
+            return !this.isItemComment(comment)
+          }
+        }
       )
     },
 
@@ -265,6 +271,12 @@ export default {
     getRefTopicId (comment) {
       const typeUri = this.discussionFilter.typeUri
       return comment.children[typeUri]?.id
+    },
+
+    isItemComment (comment) {
+      return comment.children['linqa.document']  ||
+             comment.children['linqa.note']      ||
+             comment.children['linqa.textblock']
     }
   },
 

@@ -3,7 +3,7 @@
     <img class="linqa-logo" src="/systems.dmx.linqa/linqa-logo.png">
     <div class="version">
       <span>2.2.1-SNAPSHOT</span>
-      <span class="date">Sep 17, 2026</span>
+      <span class="date">Sep 20, 2026</span>
     </div>
     <div class="dmx-html-field" v-html="text[lang]"></div>
   </el-dialog>
