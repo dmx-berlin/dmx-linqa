@@ -37,7 +37,7 @@ Linqa relies on a [DMX platform](https://github.com/dmx-systems/dmx-platform) in
 
 You install Linqa by putting these plugins into the DMX platform's `bundle-deploy/` directory:
 
-- [dmx-linqa-2.2.jar](https://download.dmx.berlin/dmx-plugins/dmx-linqa-2.2.jar)
+- [dmx-linqa-2.2.1.jar](https://download.dmx.berlin/dmx-plugins/dmx-linqa-2.2.1.jar)
 - [dmx-deepl-1.0.1.jar](https://download.dmx.berlin/dmx-plugins/dmx-deepl-1.0.1.jar)
 - [dmx-file-upload-1.0.5.jar](https://download.dmx.berlin/dmx-plugins/dmx-file-upload-1.0.5.jar)
 - [dmx-sign-up-3.3.0.jar](https://download.dmx.berlin/dmx-plugins/dmx-sign-up-3.3.0.jar)
@@ -348,6 +348,12 @@ conf/dmx-linqa/zw-snake.es.png
 While the custom logo is limited to `PNG` files, for the custom resources you can use arbitrary file types.
 
 ## Version History
+
+**2.2.1** -- Sep 20, 2026
+
+* Improvements:
+    * A workspace discussion does not include individual item discussions
+* Compatible with DMX 5.3.5 and DMX Sign-Up 3.3
 
 **2.2** -- Mar 13, 2026
 
