@@ -259,9 +259,10 @@ public class EmailDigests {
         return image.getWidth();
     }
 
-    // TODO: copied from LinqaPlugin.java
+    // TODO: basically copied from LinqaPlugin.java
+    // Note: directory traversal defense not strictly required as "path" is not user-supplied
     private File getExternalResourceFile(String path) {
-        return new File(DMXUtils.getConfigDir() + "dmx-linqa/" + path);
+        return new File(LINQA_CONFIG_DIR + path);
     }
 
     // -------------------------------------------------------------------------------------------------- Nested Classes

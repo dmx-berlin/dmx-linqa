@@ -1,8 +1,12 @@
 package systems.dmx.linqa;
 
+import systems.dmx.core.util.DMXUtils;
+
 
 
 public class Constants {
+
+    public static final String LINQA_CONFIG_DIR = DMXUtils.getConfigDir() + "dmx-linqa/";
 
     public static final String LINQA_PLUGIN_URI         = "systems.dmx.linqa";
     public static final String LINQA_ADMIN_WS_URI       = "linqa.admin_ws";

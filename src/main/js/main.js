@@ -8,7 +8,7 @@ import app from './app'
 import './element-plus'
 import './country-flag-polyfill'
 
-console.log('[Linqa] 2.2.2-SNAPSHOT 2026/12/23')
+console.log('[Linqa] 2.2.2-SNAPSHOT 2026/12/27')
 
 // 1) Init DMX library
 dmx.init({

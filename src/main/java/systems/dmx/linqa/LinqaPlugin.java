@@ -322,16 +322,21 @@ public class LinqaPlugin extends PluginActivator implements LinqaService, Topicm
                                       @QueryParam("lang") String lang) {
         try {
             File file = getExternalResourceFile(multilingual ? multilingualResourcePath(path, lang) : path);
-            String contentType = JavaUtils.getFileType(path);
-            if (file.exists()) {
-                return Response.ok(new FileInputStream(file)).type(contentType).build();
-            } else {
-                String internalResourcePath = getInternalResourcePath(path, lang);
-                if (internalResourcePath != null) {
-                    return Response.ok(bundle.getResource(internalResourcePath).openStream()).type(contentType).build();
+            if (file != null) {
+                String contentType = JavaUtils.getFileType(path);
+                if (file.exists()) {
+                    return Response.ok(new FileInputStream(file)).type(contentType).build();
                 } else {
-                    return Response.status(NO_CONTENT).build();
+                    String internalResourcePath = getInternalResourcePath(path, lang);
+                    if (internalResourcePath != null) {
+                        return Response.ok(bundle.getResource(internalResourcePath).openStream()).type(contentType)
+                            .build();
+                    } else {
+                        return Response.status(NO_CONTENT).build();
+                    }
                 }
+            } else {
+                return Response.status(NOT_FOUND).build();
             }
         } catch (Exception e) {
             throw new RuntimeException("Retrieving config resource \"" + path + "\" failed (multilingual=" +
@@ -1053,8 +1058,25 @@ public class LinqaPlugin extends PluginActivator implements LinqaService, Topicm
 
     // Resources
 
+    /**
+     * Calculates the path of an external config resource.
+     *
+     * @param   path    path to config resource, relative to Linqa's config directory.
+     *
+     * @return  the calculated path, or null if path points outside Linqa's config directory.
+     */
     private File getExternalResourceFile(String path) {
-        return new File(DMXUtils.getConfigDir() + "dmx-linqa/" + path);
+        try {
+            String configDir = new File(LINQA_CONFIG_DIR).getCanonicalPath();   // throws IOException
+            File file = new File(LINQA_CONFIG_DIR + path).getCanonicalFile();   // throws IOException
+            if (file.getPath().startsWith(configDir)) {     // defend against a directory traversal attack
+                return file;
+            } else {
+                return null;
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Calculating external config resource path for \"" + path + "\" failed", e);
+        }
     }
 
     private String getInternalResourcePath(String path, String lang) {
@@ -1090,7 +1112,7 @@ public class LinqaPlugin extends PluginActivator implements LinqaService, Topicm
             try {
                 String str = null;
                 // 1) external resource file
-                File f = new File(DMXUtils.getConfigDir() + "dmx-linqa/strings." + lang + ".properties");
+                File f = new File(LINQA_CONFIG_DIR + "strings." + lang + ".properties");
                 if (f.exists()) {
                     Properties props = new Properties();
                     props.load(new FileReader(f));          // throws IOException, FileNotFoundException
